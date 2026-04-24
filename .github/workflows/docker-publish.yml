@@ -20,7 +20,7 @@ jobs:
           password: ${{ secrets.DOCKER_HUB_TOKEN }}
 
       - name: construir y publicar
-        uses: docker/build-push-action@v
+        uses: docker/build-push-action@v6
         with:
           context: .
           push: yes
