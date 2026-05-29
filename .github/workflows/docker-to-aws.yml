@@ -3,10 +3,10 @@ name: Publicar imagen docker
 on:
   push:
     branches:
-      - main
+      - aws
 
 jobs:
-  build-and-push:
+  build-and-push-aws:
     runs-on: ubuntu-latest
 
     steps:
@@ -16,16 +16,17 @@ jobs:
       - name: Configurar las credenciales
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS-ACCESS-KEI-ID }}
-          aws-secret-access-key: ${{ secrets.AWS-SECRET-ACCESS-KEY }}
-          aws-session-token: ${{ secrets.AWS-SESSION-TOKEN }}
-          aws-region: ${{ secrets.AWS-REGION }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ secrets.AWS_REGION }}
 
-      - name: Iniciar Sesion en aws ECR
+      - name: Iniciar sesion en aws ECR
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v2
+
         
-      - name: construir y publicar la imagen en aws
+      - name: construir y Publicar la imagen en aws
         uses: docker/build-push-action@v6
         with:
           context: .
